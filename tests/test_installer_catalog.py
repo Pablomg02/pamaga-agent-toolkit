@@ -28,14 +28,12 @@ EXPECTED_REQUIRES = {
     "plan-page": {"plans-convention"},
     "plans-convention": set(),
     "research-topic": {"plans-convention"},
-    "run-research": set(),
     "save-learning": {"plans-convention"},
     "ship-work": {"plans-convention"},
 }
 
 EXPECTED_SKILL_ORDER = [
     "research-topic",
-    "run-research",
     "make-roadmap",
     "make-plan",
     "new-ticket",
@@ -57,8 +55,8 @@ class RealRepoTest(unittest.TestCase):
         cls.catalog = catalog.load_catalog(REPO)
 
     def test_counts(self) -> None:
-        self.assertEqual(len(self.catalog.skills), 12)
-        self.assertEqual(len(self.catalog.commands), 11)
+        self.assertEqual(len(self.catalog.skills), 11)
+        self.assertEqual(len(self.catalog.commands), 10)
         self.assertEqual(len(self.catalog.agents), 0)
 
     def test_plans_convention_is_support_and_hidden(self) -> None:

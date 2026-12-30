@@ -30,7 +30,9 @@ files work in opencode, Claude Code, Antigravity CLI and Grok CLI.
   it, in backticks (`references/guide.md`). The validator checks that every
   referenced file exists and warns about bundled files nobody references.
 - Write skills, and every artifact they produce (plans, tickets, pages), in
-  English. Reports shown in chat follow the user's language.
+  English. Reports shown in chat follow the user's language. The exception is
+  `run-research`, whose pages are in the user's language: the user has to read
+  and defend them every week.
 - Explain why a rule exists instead of only stating it: a model that knows
   the reason handles the cases the rule did not foresee.
 

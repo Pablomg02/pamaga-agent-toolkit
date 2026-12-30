@@ -58,7 +58,8 @@ shows what each one is for.
 ## What's inside
 
 Ten skills that cover the life of a change, from the first question to the
-pull request. You do not need to remember them: each one loads on its own
+pull request, and one more, `run-research`, for investigations that take days
+or weeks. You do not need to remember them: each one loads on its own
 when your request matches ("plan the CSV export", "ship it"), and each one is
 also a slash command (`/make-plan`). Four of them are the main flow; the
 rest you call when you need them.
@@ -66,7 +67,7 @@ rest you call when you need them.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/workflow-dark.svg">
-    <img src="images/workflow-light.svg" alt="Main flow: make-plan with the best model, implement-plan with a cheap model, deep-review with the best model, then ship-work; large fixes go back to a plan. At any point: research-topic, make-roadmap, new-ticket, plan-page, find-bug and save-learning." width="100%">
+    <img src="images/workflow-light.svg" alt="Main flow: make-plan with the best model, implement-plan with a cheap model, deep-review with the best model, then ship-work; large fixes go back to a plan. At any point: research-topic, run-research, make-roadmap, new-ticket, plan-page, find-bug and save-learning." width="100%">
   </picture>
 </p>
 
@@ -82,6 +83,7 @@ rest you call when you need them.
 | [`plan‑page`](skills/plan-page/SKILL.md) | You want to read or share a plan at a glance. | A self-contained `plan.html` in the plan's folder. |
 | [`find‑bug`](skills/find-bug/SKILL.md) | Something fails and the cause is not obvious. | The root cause, a fix, and a regression test. |
 | [`save‑learning`](skills/save-learning/SKILL.md) | You learned something worth remembering. | A short note in `docs/learnings/` that cites the plan it came from. |
+| [`run‑research`](skills/run-research/SKILL.md) | You want to answer something nobody has answered, or build something new, over days or weeks. | A bounded brief you approve, short rounds with one question each, results checked in a fresh context, and a script that stops the agent until you review. |
 
 Everything the skills write lives in your repository, as plain Markdown:
 
@@ -93,6 +95,8 @@ plans/
 docs/
 ├── research/       saved research-topic reports
 └── learnings/      save-learning notes
+research/
+└── <slug>/         run-research: brief, state of the art, rounds and log
 ```
 
 A plan's folder holds everything about it: `plan.md`, research, critique,

@@ -40,7 +40,7 @@ WIDTH = LEFT * 2 + SPAN
 # Two rows: the main flow, and the skills you call at any point.
 ROWS = {
     "main": dict(y=64, w=210, h=64, count=4),
-    "any": dict(y=228, w=150, h=56, count=6),
+    "any": dict(y=228, w=133, h=56, count=7),
 }
 HEIGHT = ROWS["any"]["y"] + ROWS["any"]["h"] + 12
 
@@ -50,15 +50,16 @@ HEIGHT = ROWS["any"]["y"] + ROWS["any"]["h"] + 12
 # order within a stage, so keep the subtitles short and the order natural.
 NODES = {
     "research-topic": (0, "any", "think", "answers with evidence", "side"),
-    "make-roadmap": (1, "any", "think", "weeks-long goals", "side"),
+    "run-research": (1, "any", "think", "research over weeks", "side"),
+    "make-roadmap": (2, "any", "think", "weeks-long goals", "side"),
     "make-plan": (0, "main", "think", "precise plan.md", "core"),
-    "new-ticket": (2, "any", "think", "capture for later", "side"),
-    "plan-page": (3, "any", "think", "plan as a web page", "side"),
+    "new-ticket": (3, "any", "think", "capture for later", "side"),
+    "plan-page": (4, "any", "think", "plan as a web page", "side"),
     "implement-plan": (1, "main", "build", "code + tests, uncommitted", "core"),
-    "find-bug": (4, "any", "build", "root cause + test", "side"),
+    "find-bug": (5, "any", "build", "root cause + test", "side"),
     "deep-review": (2, "main", "check", "findings, then fixes", "core"),
     "ship-work": (3, "main", "deliver", "commit · push · PR", "core"),
-    "save-learning": (5, "any", "keep", "lessons worth keeping", "side"),
+    "save-learning": (6, "any", "keep", "lessons worth keeping", "side"),
 }
 
 # Who does each main step (see docs/PHILOSOPHY.md).
@@ -89,7 +90,7 @@ def svg(theme: str) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
         'role="img" aria-label="Main flow: make-plan with the best model, implement-plan with a cheap model, '
         'deep-review with the best model, then ship-work; large fixes go back to a plan. At any point: '
-        'research-topic, make-roadmap, new-ticket, plan-page, find-bug, save-learning.">',
+        'research-topic, run-research, make-roadmap, new-ticket, plan-page, find-bug, save-learning.">',
         f'<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
         f'orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="{t["line"]}"/></marker></defs>',
     ]
@@ -115,7 +116,8 @@ def svg(theme: str) -> str:
     # Section label for the second row.
     label_y = ROWS["any"]["y"] - 22
     out.append(text(LEFT, label_y, "AT ANY POINT", t["muted"], 12, ' font-weight="700" letter-spacing="1.5"'))
-    out.append(text(LEFT + SPAN, label_y, f'everything is Markdown in <tspan font-family="{MONO}">plans/</tspan> '
+    out.append(text(LEFT + SPAN, label_y, f'everything is Markdown in <tspan font-family="{MONO}">plans/</tspan>, '
+                    f'<tspan font-family="{MONO}">research/</tspan> '
                     f'and <tspan font-family="{MONO}">docs/</tspan>', t["muted"], 12, ' text-anchor="end"'))
     out.append(f'<line x1="{LEFT}" y1="{label_y + 9}" x2="{LEFT + SPAN}" y2="{label_y + 9}" stroke="{t["line"]}" '
                'stroke-width="1" opacity="0.5"/>')
